@@ -251,6 +251,15 @@ function displayProducts(data) {
         card.appendChild(addToCartBtn);
         productsGrid.appendChild(card);
     });
+    if (productsGrid.innerHTML == "") {
+        const div = document.createElement("div")
+        const h4 = document.createElement("h4")
+        h4.textContent = "Nincs ilyen termék!"
+        div.classList.add("text-center", "text-3xl", "col-span-3", "poppins")
+        div.appendChild(h4)
+        
+        productsGrid.appendChild(div)
+    }
 }
 
 function populateCategories(data) {
